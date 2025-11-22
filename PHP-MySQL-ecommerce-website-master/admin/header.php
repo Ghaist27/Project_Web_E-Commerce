@@ -97,7 +97,18 @@ if(!isset($_SESSION['user'])) {
 			          </a>
 			        </li>
 
-					
+					<li class="treeview <?php if( ($cur_page == 'financial_reports.php') || ($cur_page == 'income_report.php') || ($cur_page == 'expense_report.php') ) {echo 'active';} ?>">
+  					  <a href="financial_reports.php">
+    					<i class="fa fa-money"></i> <span>Laporan Keuangan</span>
+  					  </a>
+					</li>
+
+					<li class="treeview <?php if( ($cur_page == 'analytic_reports.php') ) {echo 'active';} ?>">
+					  <a href="analytic_reports.php">
+						<i class="fa fa-line-chart"></i> <span>Analitik & Statistik</span>
+					  </a>
+					</li>
+
 			        <li class="treeview <?php if( ($cur_page == 'settings.php') ) {echo 'active';} ?>">
 			          <a href="settings.php">
 			            <i class="fa fa-hand-o-right"></i> <span>Website Settings</span>
@@ -179,6 +190,19 @@ if(!isset($_SESSION['user'])) {
 			            <i class="fa fa-hand-o-right"></i> <span>Subscriber</span>
 			          </a>
 			        </li>
+
+					 <li class="treeview <?php if( ($cur_page == 'leads.php')||($cur_page == 'leads.php') ) {echo 'active';} ?>">
+			          <a href="leads.php">
+			            <i class="fa fa-hand-o-right"></i> <span>Leads</span>
+			          </a>
+			        </li>
+
+					 <li class="treeview <?php if( ($cur_page == 'interaction.php')||($cur_page == 'interaction.php') ) {echo 'active';} ?>">
+			          <a href="interaction.php">
+			            <i class="fa fa-hand-o-right"></i> <span>Interaction</span>
+			          </a>
+			        </li>
+
 
       			</ul>
     		</section>

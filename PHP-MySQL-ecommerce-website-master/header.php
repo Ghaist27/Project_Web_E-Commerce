@@ -346,6 +346,10 @@ foreach ($result as $row) {
 					<div class="menu">
 						<ul>
 							<li><a href="index.php">Home</a></li>
+							<li><a href="Halaman-Blog.php">Halaman Blog</a></li>
+							<li><a href="Syarat.php">Syarat & Ketentuan</a></li>
+							<li><a href="Testimoni.php">Testimoni</a></li>
+
 							
 							<?php
 							$statement = $pdo->prepare("SELECT * FROM tbl_top_category WHERE show_on_menu=1");

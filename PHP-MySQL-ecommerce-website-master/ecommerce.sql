@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 14, 2025 at 12:19 PM
+-- Generation Time: Nov 02, 2025 at 04:35 PM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.1.25
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,41 @@ SET time_zone = "+00:00";
 --
 -- Database: `ecommerce`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `expenses`
+--
+
+CREATE TABLE `expenses` (
+  `id` int(11) NOT NULL,
+  `expense_name` varchar(255) DEFAULT NULL,
+  `amount` decimal(15,2) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `expense_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `income_reports`
+--
+
+CREATE TABLE `income_reports` (
+  `id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `amount` decimal(15,2) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `income_reports`
+--
+
+INSERT INTO `income_reports` (`id`, `order_id`, `amount`, `description`, `created_at`) VALUES
+(1, 0, 500000.00, 'Pendapatan dari pesanan pelanggan: Tes Customer (Bank Deposit)', '2025-10-29 01:42:54');
 
 -- --------------------------------------------------------
 
@@ -412,13 +447,11 @@ CREATE TABLE `tbl_end_category` (
 INSERT INTO `tbl_end_category` (`ecat_id`, `ecat_name`, `mcat_id`) VALUES
 (14, 'Hoodies', 7),
 (15, 'Coats & Jackets', 7),
-(16, 'Pants', 8),
 (17, 'Jeans', 8),
 (18, 'Joggers', 8),
-(19, 'Shorts', 8),
+(19, 'Celana Pendek', 8),
 (20, 'T-shirts', 9),
 (21, 'Casual Shirts', 9),
-(22, 'Formal Shirts', 9),
 (23, 'Polo Shirts', 9),
 (24, 'Vests', 9),
 (25, 'Casual Shoes', 2),
@@ -430,33 +463,22 @@ INSERT INTO `tbl_end_category` (`ecat_id`, `ecat_name`, `mcat_id`) VALUES
 (31, 'Girls', 12),
 (32, 'Dresses', 7),
 (33, 'Tops', 7),
-(34, 'T-Shirts & Vests', 7),
+(34, 'T-shirts & Vests', 7),
 (35, 'Pants & Leggings', 7),
-(36, 'Sportswear', 7),
-(37, 'Plus Size Clothing', 7),
-(38, 'Socks & Hosiery', 7),
-(39, 'Fragrance', 3),
-(40, 'Skincare', 3),
-(41, 'Hair Care', 3),
-(42, 'Jewellery', 4),
-(43, 'Eyes Care', 3),
-(44, 'Lips', 3),
-(45, 'Face Care', 3),
-(46, 'Gift Sets', 3),
-(47, 'Scarves & Headwear', 4),
-(48, 'Multipacks', 4),
-(49, 'Other Accessories', 4),
-(50, 'Pumps', 6),
-(51, 'Sneakers', 6),
-(52, 'Sports Shoes', 6),
-(53, 'Boots', 6),
-(54, 'Comfort Shoes', 6),
-(55, 'Slippers & Casual Shoes', 6),
-(56, 'Formal Shoes', 2),
-(57, 'Belts', 1),
-(58, 'Multipacks', 1),
-(59, 'Other Accessories', 1),
-(60, 'Bags', 4);
+(41, 'Daster', 3),
+(43, 'Vest', 3),
+(44, 'Cardigan', 3),
+(45, 'Gamis', 3),
+(46, 'One Set', 3),
+(49, 'Segi Empat', 4),
+(53, 'Cutbray', 6),
+(54, 'Jeans', 6),
+(55, 'Kulot', 6),
+(57, 'Baju Muslim', 1),
+(58, 'T-Shirt', 1),
+(59, 'Kemeja', 1),
+(60, 'Pashmina', 4),
+(61, 'Kemeja', 3);
 
 -- --------------------------------------------------------
 
@@ -476,10 +498,10 @@ CREATE TABLE `tbl_faq` (
 
 INSERT INTO `tbl_faq` (`faq_id`, `faq_title`, `faq_content`) VALUES
 (1, 'Bagaimana cara menemukan barang di FF_Store.com?', '<h3 class=\"checkout-complete-box font-bold txt16\" style=\"box-sizing: inherit; text-rendering: optimizeLegibility; margin: 0.2rem 0px 0.5rem; padding: 0px; line-height: 1.4; background-color: rgb(250, 250, 250);\"><span style=\"color: rgb(17, 17, 17); font-family: Roboto, sans-serif; font-size: 18px; white-space-collapse: preserve; background-color: rgb(247, 247, 247);\">Kami memiliki berbagai produk luar biasa untuk dipilih. </span></h3><h3 class=\"checkout-complete-box font-bold txt16\" style=\"box-sizing: inherit; text-rendering: optimizeLegibility; margin: 0.2rem 0px 0.5rem; padding: 0px; line-height: 1.4; background-color: rgb(250, 250, 250);\"><span style=\"color: rgb(17, 17, 17); font-family: Roboto, sans-serif; font-size: 18px; white-space-collapse: preserve; background-color: rgb(247, 247, 247);\">Tips 1: Jika Anda mencari produk tertentu, gunakan kotak pencarian kata kunci yang terletak di bagian atas situs. Cukup ketik apa yang Anda cari, dan bersiaplah untuk terpesona! </span></h3><h3 class=\"checkout-complete-box font-bold txt16\" style=\"box-sizing: inherit; text-rendering: optimizeLegibility; margin: 0.2rem 0px 0.5rem; padding: 0px; line-height: 1.4; background-color: rgb(250, 250, 250);\"><span style=\"color: rgb(17, 17, 17); font-family: Roboto, sans-serif; font-size: 18px; white-space-collapse: preserve; background-color: rgb(247, 247, 247);\">Tips 2: Jika Anda ingin menjelajahi kategori produk, gunakan Menu Kategori Belanja di menu atas, dan jelajahi kategori favorit Anda di mana kami akan menampilkan produk terbaik di setiap kategori.</span></h3>\r\n'),
-(2, 'What is your return policy?', '<p><span style=\"color: rgb(10, 10, 10); font-family: opensans, &quot;Helvetica Neue&quot;, Helvetica, Helvetica, Arial, sans-serif; font-size: 14px; text-align: center;\">You have 15 days to make a refund request after your order has been delivered.</span><br></p>\r\n'),
-(3, ' I received a defective/damaged item, can I get a refund?', '<p>In case the item you received is damaged or defective, you could return an item in the same condition as you received it with the original box and/or packaging intact. Once we receive the returned item, we will inspect it and if the item is found to be defective or damaged, we will process the refund along with any shipping fees incurred.<br></p>\r\n'),
-(4, 'When are ‘Returns’ not possible?', '<p class=\"a  \" style=\"box-sizing: inherit; text-rendering: optimizeLegibility; line-height: 1.6; margin-bottom: 0.714286rem; padding: 0px; font-size: 14px; color: rgb(10, 10, 10); font-family: opensans, &quot;Helvetica Neue&quot;, Helvetica, Helvetica, Arial, sans-serif; background-color: rgb(250, 250, 250);\">There are a few certain scenarios where it is difficult for us to support returns:</p><ol style=\"box-sizing: inherit; line-height: 1.6; margin-right: 0px; margin-bottom: 0px; margin-left: 1.25rem; padding: 0px; list-style-position: outside; color: rgb(10, 10, 10); font-family: opensans, &quot;Helvetica Neue&quot;, Helvetica, Helvetica, Arial, sans-serif; font-size: 14px; background-color: rgb(250, 250, 250);\"><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Return request is made outside the specified time frame, of 15 days from delivery.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Product is used, damaged, or is not in the same condition as you received it.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Specific categories like innerwear, lingerie, socks and clothing freebies etc.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Defective products which are covered under the manufacturer\'s warranty.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Any consumable item which has been used or installed.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Products with tampered or missing serial numbers.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Anything missing from the package you\'ve received including price tags, labels, original packing, freebies and accessories.</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Fragile items, hygiene related items.</li></ol>\r\n'),
-(5, 'What are the items that cannot be returned?', '<p>The items that can not be returned are:</p><p>Clearance items clearly marked as such and displaying a No-Return Policy<br></p><p>When the offer notes states so specifically are items that cannot be returned.</p><p>Items that fall into the below product types-</p><ul><li>Underwear</li><li>Lingerie</li><li>Socks</li><li>Software</li><li>Music albums</li><li>Books</li><li>Swimwear</li><li>Beauty &amp; Fragrances</li><li>Hosiery</li></ul><p>Also, any consumable items that are used or installed cannot be returned. As outlined in consumer Protection Rights and concerning section on non-returnable items<br></p>');
+(2, 'Metode pembayaran apa saja yang tersedia?', '<p data-start=\"736\" data-end=\"891\">Kami menerima pembayaran melalui transfer bank, kartu kredit/debit, e-wallet (OVO, GoPay, DANA), dan pembayaran COD (Cash on Delivery) untuk area tertentu.</p>\r\n'),
+(3, 'Berapa lama waktu pengiriman?', '<p data-start=\"1098\" data-end=\"1175\">Waktu pengiriman tergantung lokasi Anda. Umumnya, pengiriman memakan waktu:</p><p>\r\n</p><ul data-start=\"1176\" data-end=\"1290\">\r\n<li data-start=\"1176\" data-end=\"1207\">\r\n<p data-start=\"1178\" data-end=\"1207\">Jabodetabek: 1–3 hari kerja</p>\r\n</li>\r\n<li data-start=\"1208\" data-end=\"1290\">\r\n<p data-start=\"1210\" data-end=\"1290\">Luar kota: 3–7 hari kerja<br data-start=\"1235\" data-end=\"1238\">\r\nNomor resi akan dikirimkan setelah pesanan diproses.</p></li></ul>\r\n'),
+(4, 'Apakah saya bisa menukar atau mengembalikan barang?', '<p class=\"a  \" style=\"box-sizing: inherit; text-rendering: optimizeLegibility; line-height: 1.6; margin-bottom: 0.714286rem; padding: 0px; font-size: 14px; color: rgb(10, 10, 10); font-family: opensans, \" helvetica=\"\" neue\",=\"\" helvetica,=\"\" arial,=\"\" sans-serif;=\"\" background-color:=\"\" rgb(250,=\"\" 250,=\"\" 250);\"=\"\">Ya, kami menerima penukaran atau pengembalian barang dalam waktu 7 hari setelah barang diterima, selama barang belum dipakai dan masih dalam kondisi baru. Syarat &amp; ketentuan berlaku.</p>\r\n'),
+(5, 'Bagaimana cara menghubungi layanan pelanggan?', '<p data-start=\"2196\" data-end=\"2246\">Tim customer service kami siap membantu melalui:</p><p>\r\n</p><ul data-start=\"2247\" data-end=\"2364\">\r\n<li data-start=\"2247\" data-end=\"2268\">\r\n<p data-start=\"2249\" data-end=\"2268\">WhatsApp: 0895-3643-00854&nbsp;</p></li><li data-start=\"2288\" data-end=\"2364\"><p data-start=\"2290\" data-end=\"2364\">\r\nJam operasional: Senin–Sabtu, pukul 09.00–18.00 WIB</p></li></ul>');
 
 -- --------------------------------------------------------
 
@@ -680,16 +702,13 @@ CREATE TABLE `tbl_mid_category` (
 
 INSERT INTO `tbl_mid_category` (`mcat_id`, `mcat_name`, `tcat_id`) VALUES
 (1, 'Pakaian Pria', 1),
-(2, 'Men\'s Shoes', 1),
 (3, 'Pakaian', 2),
 (4, 'Jilbab', 2),
 (6, 'Celana', 2),
 (7, 'a', 2),
-(8, 'Bottoms', 1),
-(9, 'T-shirts & Shirts', 1),
-(10, 'Clothing', 3),
-(11, 'Shoes', 3),
-(12, 'Accessories', 3);
+(8, 'Celana', 1),
+(9, 'T-shirts and shirts', 1),
+(10, 'Clothing', 3);
 
 -- --------------------------------------------------------
 
@@ -786,7 +805,7 @@ CREATE TABLE `tbl_payment` (
 --
 
 INSERT INTO `tbl_payment` (`id`, `customer_id`, `customer_name`, `customer_email`, `payment_date`, `txnid`, `paid_amount`, `card_number`, `card_cvv`, `card_month`, `card_year`, `bank_transaction_info`, `payment_method`, `payment_status`, `shipping_status`, `payment_id`) VALUES
-(45, 5, 'Hammad Hassan', 'mc170200216@vu.edu.pk', '2018-04-24 15:07:35', '', 46, '', '', '', '', 'Bank Deposit Information\r\n', 'Bank Deposit', 'Completed', 'Completed', '1524568055');
+(48, 1, 'Tes Customer', 'tes@gmail.com', '2025-10-29', 'TX123', 500000, '', '', '', '', '', 'Bank Deposit', 'Completed', 'Pending', 'ORD001');
 
 -- --------------------------------------------------------
 
@@ -879,13 +898,17 @@ CREATE TABLE `tbl_product` (
 
 INSERT INTO `tbl_product` (`p_id`, `p_name`, `p_old_price`, `p_current_price`, `p_qty`, `p_featured_photo`, `p_description`, `p_short_description`, `p_feature`, `p_condition`, `p_return_policy`, `p_total_view`, `p_is_featured`, `p_is_active`, `ecat_id`) VALUES
 (76, 'Gosh Donoderm Hand & Nail Cream', '', '30', 10, 'product-featured-76.jpg', '<ul class=\"generatedBullets\" style=\"box-sizing: inherit; line-height: 1.6; margin-right: 0px; margin-bottom: 1rem; margin-left: 1.25rem; padding: 0px; list-style-position: outside; color: rgb(10, 10, 10); font-family: opensans, &quot;Helvetica Neue&quot;, Helvetica, Helvetica, Arial, sans-serif;\"><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Category Type : Hands</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Suitable Skin Type : All Skin Type</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Texture : Cream</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Recommended Use : Wrinkles &amp; Anti Aging</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Size : 30 ml</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Type : Lotion</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit;\">Brand : GOSH</li></ul>', '<p>Gosh Donoderm Hand & Nail Cream - 30 ML<br></p>', '<ul class=\"generatedBullets\" style=\"box-sizing: inherit; line-height: 1.6; margin-right: 0px; margin-bottom: 0px; margin-left: 1.25rem; padding: 0px; list-style-position: inside; color: rgb(51, 51, 51); font-family: opensans, &quot;Helvetica Neue&quot;, Helvetica, Helvetica, Arial, sans-serif; font-size: 14px; text-transform: uppercase;\"><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Category Type : Hands</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Suitable Skin Type : All Skin Type</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Texture : Cream</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Recommended Use : Wrinkles &amp; Anti Aging</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Size : 30 ml</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Type : Lotion</li><li style=\"box-sizing: inherit; margin: 0px; padding: 0px; font-size: inherit; text-transform: none; list-style: inherit !important;\">Brand : GOSH</li></ul>', '<p>Standard Fashionys.com Terms &amp; Conditions<br></p>', '<p>Standard Fashionys.com Return Policy</p>', 7, 0, 1, 40),
-(77, 'Laptop Backpack', '', '100', 10, 'product-featured-77.jpg', '<div><font color=\"#0a0a0a\" face=\"opensans, Helvetica Neue, Helvetica, Helvetica, Arial, sans-serif\">Distinct design and pockets galore The striking, modern look of the Skedaddle Laptop Backpack exudes confidence with multi-functional pockets and protects your laptop.<br></font></div>', 'Baggallini Skedaddle Laptop Backpack specifically for women.', '<table>\r\n<tbody><tr>\r\n<td>Brand: </td>\r\n<td>Baggallini</td>\r\n</tr>\r\n<tr>\r\n<td>Features: </td>\r\n<td>Pockets: 3 interior slip, 3 interior zip, 4 exterior</td>\r\n</tr>\r\n<tr>\r\n<td>Target Group: </td>\r\n<td>Women</td>\r\n</tr>\r\n<tr>\r\n<td>Country of Origin: </td>\r\n<td>U.S.A</td>\r\n</tr>\r\n</tbody></table>', 'This product is directly shipped from U.S.A. and it includes import duty in the price.', '<p>Standard Return Policy</p>', 6, 1, 1, 60),
-(82, 'baju', '500', '250', 5, 'product-featured-82.jpg', '<p>baju bagusss</p>', 'ss', '<p>ss</p>', '<p>ss</p>', '<p>ss</p>', 14, 1, 1, 34),
-(83, 'celana conduroy cokelat', '5', '3', 10, 'product-featured-83.jpg', '<p data-start=\"237\" data-end=\"575\"><strong data-start=\"580\" data-end=\"598\">Detail Produk:</strong></p><ul>\r\n<li data-start=\"601\" data-end=\"646\">\r\n<p data-start=\"603\" data-end=\"646\">Bahan: Korduroi premium (lembut &amp; nyaman)</p>\r\n</li>\r\n<li data-start=\"647\" data-end=\"665\">\r\n<p data-start=\"649\" data-end=\"665\">Warna: Cokelat</p>\r\n</li>\r\n<li data-start=\"666\" data-end=\"720\">\r\n<p data-start=\"668\" data-end=\"720\">Model: Jogger panjang, pinggang karet + tali serut</p>\r\n</li>\r\n<li data-start=\"721\" data-end=\"774\">\r\n<p data-start=\"723\" data-end=\"774\">Tersedia ukuran: M, L, XL (bisa disesuaikan stok)</p>\r\n</li>\r\n<li data-start=\"775\" data-end=\"816\">\r\n<p data-start=\"777\" data-end=\"816\">Terdapat saku samping yang fungsional</p>\r\n</li>\r\n<li data-start=\"817\" data-end=\"857\">\r\n<p data-start=\"819\" data-end=\"857\">Cocok untuk pria dan wanita (unisex)</p></li></ul>', 'Tampil trendi dan tetap nyaman dengan celana korduroi warna cokelat ini! Terbuat dari bahan korduroi premium yang lembut, tebal, dan tidak panas, celana ini cocok digunakan untuk aktivitas santai, nongkrong, atau jalan-jalan. Warna cokelatnya yang netral membuatnya mudah dipadukan dengan berbagai atasan.', '<ul><li data-start=\"817\" data-end=\"857\"><p data-start=\"819\" data-end=\"857\"><span data-start=\"861\" data-end=\"875\" style=\"font-weight: 700;\">Kelebihan : </span>Nyaman dipakai seharian, Gaya kasual modern , Mudah dipadukan dengan berbagai outfit , Bahan tebal tapi adem</p></li></ul>', '', '', 10, 1, 1, 35),
-(84, 'Kardigant Rajut', '500.000', '100.000', 10, 'product-featured-84.jpg', '<p data-start=\"673\" data-end=\"696\"><strong data-start=\"676\" data-end=\"694\">Detail Produk:</strong></p><p>\r\n</p><ul data-start=\"697\" data-end=\"996\">\r\n<li data-start=\"697\" data-end=\"747\">\r\n<p data-start=\"699\" data-end=\"747\">Model: Kardigan rajut rib dengan kancing depan</p>\r\n</li>\r\n<li data-start=\"748\" data-end=\"815\">\r\n<p data-start=\"750\" data-end=\"815\">Bahan: Rajut halus premium (tidak mudah melar & nyaman dipakai)</p>\r\n</li>\r\n<li data-start=\"816\" data-end=\"838\">\r\n<p data-start=\"818\" data-end=\"838\">Tipe kerah: V-neck</p>\r\n</li>\r\n<li data-start=\"839\" data-end=\"858\">\r\n<p data-start=\"841\" data-end=\"858\">Lengan: Panjang</p>\r\n</li>\r\n<li data-start=\"859\" data-end=\"915\">\r\n<p data-start=\"861\" data-end=\"915\">Tersedia warna: Hitam, Krem, Coklat, Abu, Navy, Army</p>\r\n</li>\r\n<li data-start=\"916\" data-end=\"956\">\r\n<p data-start=\"918\" data-end=\"956\">Logo kecil \"alo\" di bagian dada kiri</p>\r\n</li>\r\n<li data-start=\"957\" data-end=\"996\">\r\n<p data-start=\"959\" data-end=\"996\">Ukuran: All size fit to L (stretch)</p></li></ul>', '<p data-start=\"236\" data-end=\"671\"><strong data-start=\"239\" data-end=\"260\">Deskripsi Produk:</strong><br data-start=\"260\" data-end=\"263\">\r\nTampil modis dan tetap nyaman dengan <strong data-start=\"300\" data-end=\"325\">kardigan rajut wanita</strong> ini! Terbuat dari bahan <strong data-start=\"350\" data-end=\"378\">rajut premium (knit rib)</strong> yang lembut, adem, dan lentur, cocok untuk dipakai di segala suasana — dari gaya santai, kasual, hingga semi formal.<br data-start=\"495\" data-end=\"498\">\r\nDesain <strong data-start=\"505\" data-end=\"532\">V-neck berkancing depan</strong> memberikan tampilan elegan dan feminin, ditambah detail <strong data-start=\"589\" data-end=\"628\">garis putih di bagian dada & lengan</strong> yang membuat tampilannya semakin trendi.</p>', '<ul><li>Bahan lembut & tidak panas</li><li>Nyaman dipakai seharian</li><li>Mudah dipadukan dengan outfit apapun</li><li>Cocok untuk semua suasana (casual, kuliah, kerja, nongkrong)</li></ul>', '', '', 6, 1, 1, 15),
-(85, 'Kemeja Wanita', '6', '2', 15, 'product-featured-85.jpg', '<li data-start=\"723\" data-end=\"755\"><p data-start=\"725\" data-end=\"755\">Model: Kemeja oversize polos</p>\r\n</li><li data-start=\"756\" data-end=\"796\">\r\n<p data-start=\"758\" data-end=\"796\">Bahan: Katun premium (lembut & adem)</p>\r\n</li><li data-start=\"797\" data-end=\"825\">\r\n<p data-start=\"799\" data-end=\"825\">Tipe kerah: Kerah kemeja</p>\r\n</li><li data-start=\"826\" data-end=\"845\">\r\n<p data-start=\"828\" data-end=\"845\">Lengan: Panjang</p>\r\n</li><li data-start=\"846\" data-end=\"895\">\r\n<p data-start=\"848\" data-end=\"895\">Fitur: Saku di dada kiri, kancing depan penuh</p>\r\n</li><li data-start=\"896\" data-end=\"925\">\r\n<p data-start=\"898\" data-end=\"925\">Ukuran: All size fit to L</p>\r\n</li><p>\r\n\r\n\r\n\r\n\r\n\r\n</p><li data-start=\"926\" data-end=\"988\">\r\n<p data-start=\"928\" data-end=\"988\">Warna: Maroon, Abu, Peach, Putih, Baby Blue, Hitam, Kuning</p></li>', '<p><strong data-start=\"377\" data-end=\"398\">Deskripsi Produk:</strong><br data-start=\"398\" data-end=\"401\">\r\nTampil simple tapi tetap fashionable dengan <strong data-start=\"445\" data-end=\"470\">kemeja basic oversize</strong> ini! Terbuat dari bahan <strong data-start=\"495\" data-end=\"512\">katun premium</strong> yang halus, adem, dan tidak mudah kusut.<br data-start=\"553\" data-end=\"556\">\r\nModelnya <strong data-start=\"565\" data-end=\"581\">oversize fit</strong> memberi kesan santai namun tetap rapi, cocok dipadukan dengan celana jeans, kulot, atau rok untuk berbagai acara.</p>', '<ul><li>Bahan adem & nyaman dipakai seharian</li><li>Model oversize cocok untuk semua bentuk tubuh</li><li>Bisa dipakai untuk kuliah, kerja, hangout, atau acara casual</li><li>Mudah dipadukan dengan outfit apapun</li></ul>', '', '', 1, 1, 1, 27),
-(86, 'Celana Cutbray', '8', '2', 15, 'product-featured-86.jpg', '<li data-start=\"714\" data-end=\"746\"><p data-start=\"716\" data-end=\"746\">Model: Cutbray / Flare Jeans</p>\r\n</li><li data-start=\"747\" data-end=\"779\">\r\n<p data-start=\"749\" data-end=\"779\">Bahan: Denim stretch premium</p>\r\n</li><li data-start=\"780\" data-end=\"813\">\r\n<p data-start=\"782\" data-end=\"813\">Warna: Dark Blue (Navy Denim)</p>\r\n</li><li data-start=\"814\" data-end=\"843\">\r\n<p data-start=\"816\" data-end=\"843\">Tipe pinggang: High Waist</p>\r\n</li><li data-start=\"844\" data-end=\"887\">\r\n<p data-start=\"846\" data-end=\"887\">Potongan: Fit di paha, melebar di bawah</p>\r\n</li><li data-start=\"888\" data-end=\"939\">\r\n<p data-start=\"890\" data-end=\"939\">Kantong: 5 (2 depan, 2 belakang, 1 kecil depan)</p>\r\n</li><p>\r\n\r\n\r\n\r\n\r\n\r\n</p><li data-start=\"940\" data-end=\"975\">\r\n<p data-start=\"942\" data-end=\"975\">Ukuran: 27–32 (tergantung stok)</p></li>', '<p>Tampil modis dengan <strong data-start=\"402\" data-end=\"426\">jeans cutbray klasik</strong> yang kembali hits! Terbuat dari bahan <strong data-start=\"465\" data-end=\"490\">denim premium stretch</strong> yang nyaman dipakai dan mengikuti bentuk tubuh tanpa terasa ketat.<br data-start=\"557\" data-end=\"560\">\r\nModel <strong data-start=\"566\" data-end=\"580\">high waist</strong> membantu memberi efek kaki lebih jenjang, cocok dipadukan dengan crop top, kemeja, atau blouse favoritmu!</p>', '<ul><li>Nyaman dan fleksibel dipakai seharian</li><li>Model kekinian yang memberi kesan kaki lebih jenjang</li><li>Jahitan kontras memberi detail stylish</li><li>Cocok untuk gaya casual, street style, hingga semi formal</li></ul>', '', '', 1, 1, 1, 35),
-(87, 'Setelan Tidur', '5', '3', 20, 'product-featured-87.jpg', '<li data-start=\"635\" data-end=\"677\"><p data-start=\"611\" data-end=\"634\"><strong data-start=\"614\" data-end=\"632\">Detail Produk:</strong></p><p data-start=\"637\" data-end=\"677\">\r\n</p><ul data-start=\"635\" data-end=\"938\">\r\n<li data-start=\"635\" data-end=\"677\">\r\n<p data-start=\"637\" data-end=\"677\">Model: Setelan atasan &amp; celana panjang</p>\r\n</li>\r\n<li data-start=\"678\" data-end=\"739\">\r\n<p data-start=\"680\" data-end=\"739\">Motif: Bordir bunga penuh di bagian depan dan kaki celana</p>\r\n</li>\r\n<li data-start=\"740\" data-end=\"771\">\r\n<p data-start=\"742\" data-end=\"771\">Bahan: Katun lembut premium</p>\r\n</li>\r\n<li data-start=\"772\" data-end=\"840\">\r\n<p data-start=\"774\" data-end=\"840\">Warna: Tersedia ungu muda, hijau mint, cokelat, dan merah maroon</p>\r\n</li>\r\n<li data-start=\"841\" data-end=\"886\">\r\n<p data-start=\"843\" data-end=\"886\">Kancing depan – mudah dipakai dan dilepas</p>\r\n</li>\r\n<li data-start=\"887\" data-end=\"938\">\r\n<p data-start=\"889\" data-end=\"938\">Potongan longgar, nyaman untuk aktivitas harian</p></li></ul></li>', '<p><strong data-start=\"305\" data-end=\"326\">Deskripsi Produk:</strong><br data-start=\"326\" data-end=\"329\">\r\nTampil anggun dan tetap nyaman di rumah dengan <strong data-start=\"376\" data-end=\"420\">setelan baju tidur berbahan katun lembut</strong> ini. Didesain dengan <strong data-start=\"442\" data-end=\"484\">bordiran bunga warna-warni yang cantik</strong>, memberikan kesan feminin dan klasik. Bahannya adem, ringan, dan menyerap keringat, cocok untuk aktivitas santai di rumah.</p>', '<ul><li>Adem &amp; lembut di kulit</li><li>Motif bordir cantik, tidak mudah luntur</li><li>Nyaman untuk di rumah atau tidur</li><li>Model longgar – tidak gerah</li><li>Bisa juga digunakan sebagai pakaian santai</li></ul>', '', '', 0, 1, 0, 32);
+(89, 'Setelan Tidur', '75.000', '55.000', 15, 'product-featured-89.jpg', '<p>Tampil manis dan tetap nyaman saat istirahat dengan setelan tidur ini! Terbuat dari bahan <span data-start=\"312\" data-end=\"348\" style=\"\">katun rayon yang lembut dan adem</span>, cocok untuk dipakai di malam hari atau bersantai di rumah. Didesain dengan <span data-start=\"425\" data-end=\"452\" style=\"\">motif bunga warna-warni</span> yang cantik dan feminin.</p><ul><li>Bahan ringan &amp; breathable</li><li>&nbsp;Model lengan pendek + celana panjang</li><li>Tersedia dalam beberapa warna pilihan</li><li>&nbsp;Jahitan rapi &amp; nyaman dipakai seharian</li></ul>', '<p>Tampil manis dan tetap nyaman saat istirahat dengan setelan tidur ini! Terbuat dari bahan <span data-start=\"312\" data-end=\"348\">katun rayon yang lembut dan adem</span>, cocok untuk dipakai di malam hari atau bersantai di rumah. Didesain dengan <span data-start=\"425\" data-end=\"452\">motif bunga warna-warni</span> yang cantik dan feminin.</p>', '', '', '', 1, 1, 1, 41),
+(90, 'One Set ', '130.000', '95.000', 10, 'product-featured-90.jpg', '<p data-start=\"171\" data-end=\"442\">Tampil stylish dan rapi dalam balutan <span data-start=\"209\" data-end=\"244\" style=\"\">one set wanita bernuansa maroon</span> yang anggun dan kekinian. Atasan kombinasi <span data-start=\"288\" data-end=\"327\" style=\"\">kerah kemeja dan lengan motif garis</span> memberikan kesan formal namun tetap nyaman. Cocok untuk ke kantor, acara semi-formal, atau sekadar hangout santai.</p><p>\r\n</p><p data-start=\"444\" data-end=\"682\">? Bahan adem & jatuh nyaman di tubuh<br data-start=\"480\" data-end=\"483\">\r\n? Atasan model tunik dengan bukaan kancing depan<br data-start=\"531\" data-end=\"534\">\r\n? Detail kombinasi lengan & kerah bermotif garis halus<br data-start=\"588\" data-end=\"591\">\r\n? Celana panjang model lurus, tidak menerawang<br data-start=\"637\" data-end=\"640\">\r\n? Warna maroon elegan yang mudah dipadukan</p>', '<p data-start=\"171\" data-end=\"442\">Tampil stylish dan rapi dalam balutan <span data-start=\"209\" data-end=\"244\" style=\"\">one set wanita bernuansa maroon</span> yang anggun dan kekinian. Atasan kombinasi <span data-start=\"288\" data-end=\"327\" style=\"\">kerah kemeja dan lengan motif garis</span> memberikan kesan formal namun tetap nyaman. Cocok untuk ke kantor, acara semi-formal, atau sekadar hangout santai.</p><p>\r\n</p><p data-start=\"444\" data-end=\"682\"><br></p>', '', '', '', 0, 1, 1, 46),
+(91, 'Daster Motif', '100.000', '50.000', 20, 'product-featured-91.jpg', '<p data-start=\"110\" data-end=\"362\">Daster katun rayon dengan motif etnik floral yang cantik, siap menemani harimu dengan kenyamanan ekstra. Bahan adem, jatuh, dan tidak menerawang—pas banget untuk santai di rumah atau sekadar ngopi sore di teras.</p><p>\r\n</p><p data-start=\"364\" data-end=\"450\">? All size fit to XL<br data-start=\"384\" data-end=\"387\">\r\n? Motif unik & berwarna<br data-start=\"410\" data-end=\"413\">\r\n? Ada kantong samping, super praktis!</p>', '<p data-start=\"110\" data-end=\"362\">Daster katun rayon dengan motif etnik floral yang cantik, siap menemani harimu dengan kenyamanan ekstra. Bahan adem, jatuh, dan tidak menerawang—pas banget untuk santai di rumah atau sekadar ngopi sore di teras.</p><p>\r\n</p><p data-start=\"364\" data-end=\"450\"><br></p>', '', '', '', 0, 1, 1, 41),
+(92, 'Kemeja Wanita', '65.000', '45.000', 50, 'product-featured-92.jpg', '<p>Tampil simpel tapi tetap stylish dengan <span data-start=\"202\" data-end=\"231\" style=\"\">Kemeja Oversize Basic</span>!<br data-start=\"232\" data-end=\"235\">\r\nDidesain dengan bahan lembut dan adem, cocok untuk aktivitas sehari-hari atau hangout santai. Potongan longgar memberi kesan effortless namun tetap rapi.</p>', '<p>Tampil chic dan nyaman seharian, gaya simpel yang selalu on point!</p>', '', '', '', 0, 1, 1, 61),
+(94, 'Kemeja Wanita Motif', '85.000', '70.000', 50, 'product-featured-94.jpg', '<p>Tampil manis dan feminin dengan <span data-start=\"216\" data-end=\"239\" style=\"\">Kemeja Bordir Daisy </span>Desain bordir bunga besar yang elegan bikin look kamu lebih hidup dan ceria. Bahannya lembut, adem, dan nyaman dipakai seharian — cocok untuk ke kampus, kerja, atau hangout santai.</p>', '<p>Kemeja wanita dengan bordir bunga cantik. Bahan katun lembut & adem, potongan loose fit nyaman dipakai seharian. Tersedia warna putih, biru muda, pink, dan hijau muda.</p>', '', '', '', 0, 1, 1, 61),
+(95, 'Daster Motif', '95.000', '80.000', 50, 'product-featured-95.jpg', '<p data-start=\"148\" data-end=\"391\">Tampil anggun tanpa kehilangan kenyamanan dengan <span data-start=\"197\" data-end=\"219\" style=\"\">Daster Motif Etnik</span>.<br data-start=\"220\" data-end=\"223\">\r\nDidesain longgar dengan bahan adem dan lembut, cocok untuk bersantai di rumah atau jalan santai. Motif artistik bernuansa hitam-putih memberi kesan elegan dan modern.</p><p data-start=\"148\" data-end=\"391\"><span data-start=\"395\" data-end=\"413\">Detail Produk:</span></p><p>\r\n\r\n</p><ul data-start=\"416\" data-end=\"638\">\r\n<li data-start=\"416\" data-end=\"453\">\r\n<p data-start=\"418\" data-end=\"453\">Model: Daster longgar motif etnik</p>\r\n</li>\r\n<li data-start=\"454\" data-end=\"503\">\r\n<p data-start=\"456\" data-end=\"503\">Bahan: Rayon premium, adem & tidak menerawang</p>\r\n</li>\r\n<li data-start=\"504\" data-end=\"546\">\r\n<p data-start=\"506\" data-end=\"546\">Warna: Dominan krem dengan motif hitam</p>\r\n</li>\r\n<li data-start=\"547\" data-end=\"607\">\r\n<p data-start=\"549\" data-end=\"607\">Detail: Lengan pendek, leher V-neck, potongan long dress</p>\r\n</li>\r\n<li data-start=\"608\" data-end=\"638\">\r\n<p data-start=\"610\" data-end=\"638\">Ukuran: All Size fit to XL</p></li></ul>', '<p>Daster motif etnik berbahan rayon adem dan lembut. Desain longgar dengan V-neck, nyaman dipakai harian. Motif hitam-putih elegan, fit to XL.</p>', '', '', '', 0, 1, 1, 41),
+(96, 'Daster Motif', '80.000', '75.000', 50, 'product-featured-96.jpg', '<p data-start=\"145\" data-end=\"430\">Tampil menawan setiap hari dengan <span data-start=\"179\" data-end=\"201\" style=\"\">Daster Motif Merak</span> yang penuh warna dan berkarakter!<br data-start=\"235\" data-end=\"238\">\r\nDibuat dari bahan rayon halus yang adem dan ringan, nyaman dipakai seharian. Motif burung merak yang elegan memberi kesan glamor sekaligus ceria — cocok untuk di rumah maupun liburan santai.</p><p data-start=\"145\" data-end=\"430\"><span data-start=\"434\" data-end=\"452\">Detail Produk:</span></p><p>\r\n\r\n</p><ul data-start=\"455\" data-end=\"672\">\r\n<li data-start=\"455\" data-end=\"489\">\r\n<p data-start=\"457\" data-end=\"489\">Model: Daster long motif merak</p>\r\n</li>\r\n<li data-start=\"490\" data-end=\"528\">\r\n<p data-start=\"492\" data-end=\"528\">Bahan: Rayon premium lembut & adem</p>\r\n</li>\r\n<li data-start=\"529\" data-end=\"584\">\r\n<p data-start=\"531\" data-end=\"584\">Warna: Kombinasi cerah (biru, merah, kuning, hijau)</p>\r\n</li>\r\n<li data-start=\"585\" data-end=\"641\">\r\n<p data-start=\"587\" data-end=\"641\">Detail: Lengan pendek, potongan long dress loose fit</p>\r\n</li>\r\n<li data-start=\"642\" data-end=\"672\">\r\n<p data-start=\"644\" data-end=\"672\">Ukuran: All Size fit to XL</p></li></ul>', '<p>Daster motif merak warna cerah berbahan rayon adem dan lembut. Nyaman dipakai seharian, potongan longgar fit to XL. Stylish dan elegan untuk tampilan santai.</p>', '', '', '', 0, 1, 1, 41),
+(97, 'Daster Motif 3', '90000', '75000', 4, 'product-featured-97.jpg', '<p data-start=\"162\" data-end=\"442\">Didesain dengan motif lucu dan warna cerah yang fresh, daster ini terbuat dari bahan rayon lembut yang adem di kulit. Potongan longgar memberikan kenyamanan maksimal, cocok dipakai santai di rumah atau liburan.</p><p data-start=\"444\" data-end=\"466\">Detail Produk :</p><p>\r\n\r\n</p><ul data-start=\"467\" data-end=\"705\">\r\n<li data-start=\"467\" data-end=\"508\">\r\n<p data-start=\"469\" data-end=\"508\">Model: Daster motif jamur warna-warni</p>\r\n</li>\r\n<li data-start=\"509\" data-end=\"558\">\r\n<p data-start=\"511\" data-end=\"558\">Bahan: Rayon premium, adem & tidak menerawang</p>\r\n</li>\r\n<li data-start=\"559\" data-end=\"604\">\r\n<p data-start=\"561\" data-end=\"604\">Warna: Merah, Kuning, Hijau, Pink, Maroon</p>\r\n</li>\r\n<li data-start=\"605\" data-end=\"674\">\r\n<p data-start=\"607\" data-end=\"674\">Detail: Lengan pendek, leher bulat, potongan long dress loose fit</p>\r\n</li>\r\n<li data-start=\"675\" data-end=\"705\">\r\n<p data-start=\"677\" data-end=\"705\">Ukuran: All Size fit to XL</p></li></ul>', '<p>Daster rayon motif jamur warna-warni, bahan adem & lembut. Potongan longgar nyaman dipakai harian, fit to XL. Desain ceria dan stylish!</p>', '', '', '', 0, 1, 1, 41),
+(99, 'Celana Jeans ', '130000', '110000', 10, 'product-featured-99.jpg', '<p>Tingkatkan gaya kasualmu dengan <span data-start=\"202\" data-end=\"232\" style=\"\">Celana Jeans Pria Slim Fit</span> <br data-start=\"235\" data-end=\"238\">\r\nDibuat dari bahan denim stretch berkualitas, memberikan kenyamanan maksimal tanpa mengurangi tampilan keren. Cocok untuk dipakai sehari-hari, nongkrong, atau jalan santai. Tersedia dalam tiga pilihan warna yang mudah dipadukan!</p><p data-start=\"469\" data-end=\"491\"><span data-start=\"471\" data-end=\"489\">Detail Produk :</span></p><p>\r\n</p><ul data-start=\"492\" data-end=\"718\">\r\n<li data-start=\"492\" data-end=\"517\">\r\n<p data-start=\"494\" data-end=\"517\">Model: Slim Fit Jeans</p>\r\n</li>\r\n<li data-start=\"518\" data-end=\"550\">\r\n<p data-start=\"520\" data-end=\"550\">Bahan: Denim stretch premium</p>\r\n</li>\r\n<li data-start=\"551\" data-end=\"588\">\r\n<p data-start=\"553\" data-end=\"588\">Warna: Hitam, Biru Tua, Biru Muda</p>\r\n</li>\r\n<li data-start=\"589\" data-end=\"606\">\r\n<p data-start=\"591\" data-end=\"606\">Ukuran: 28–34</p>\r\n</li>\r\n<li data-start=\"607\" data-end=\"662\">\r\n<p data-start=\"609\" data-end=\"662\">Fitur: Nyaman dipakai, tidak panas, tampilan modern</p>\r\n</li>\r\n<li data-start=\"663\" data-end=\"718\">\r\n<p data-start=\"665\" data-end=\"718\">Cocok untuk: Casual, street style, atau semi forma</p></li></ul>', '<p>Celana jeans pria slim fit berbahan denim stretch premium, nyaman & fleksibel dipakai. Tersedia warna hitam, biru tua, dan biru muda. Ukuran 28–34.</p>', '', '', '', 0, 1, 1, 17),
+(100, 'Celana Jogger', '140000', '120000', 10, 'product-featured-100.jpg', '<p data-start=\"161\" data-end=\"408\">Bikin si kecil tampil makin gaya dengan <span data-start=\"201\" data-end=\"237\" style=\"\">Celana Jogger Anak Cargo Premium</span>!<br data-start=\"238\" data-end=\"241\">\r\nTerbuat dari bahan katun tebal lembut, nyaman dipakai untuk bermain maupun jalan santai. Desain cargo dengan banyak kantong membuat tampilannya modis dan fungsional.</p><p data-start=\"410\" data-end=\"432\"><span data-start=\"412\" data-end=\"430\" style=\"\">Detail Produk:</span></p><p>\r\n\r\n</p><ul data-start=\"433\" data-end=\"711\">\r\n<li data-start=\"433\" data-end=\"461\">\r\n<p data-start=\"435\" data-end=\"461\">Model: Jogger Cargo Anak</p>\r\n</li>\r\n<li data-start=\"462\" data-end=\"498\">\r\n<p data-start=\"464\" data-end=\"498\">Bahan: Katun tebal lembut &amp; adem</p>\r\n</li>\r\n<li data-start=\"499\" data-end=\"535\">\r\n<p data-start=\"501\" data-end=\"535\">Warna: Coklat, Hijau Army, Hitam</p>\r\n</li>\r\n<li data-start=\"536\" data-end=\"578\">\r\n<p data-start=\"538\" data-end=\"578\">Ukuran: Tersedia untuk usia 5–12 tahun</p>\r\n</li>\r\n<li data-start=\"579\" data-end=\"647\">\r\n<p data-start=\"581\" data-end=\"647\">Fitur: Pinggang karet elastis, saku samping besar, desain sporty</p>\r\n</li>\r\n<li data-start=\"648\" data-end=\"711\">\r\n<p data-start=\"650\" data-end=\"711\">Cocok untuk: Aktivitas harian, jalan-jalan, atau ke sekolah</p></li></ul>', '<p>Celana jogger anak model cargo dengan bahan katun tebal dan adem. Desain trendy, banyak kantong, pinggang elastis. Warna: coklat, hijau army, hitam.</p>', '', '', '', 1, 1, 1, 18),
+(101, 'Celana pendek ', '80000', '53000', 10, 'product-featured-101.jpg', '<p data-start=\"167\" data-end=\"441\">Celana pendek pria dengan desain simpel dan nyaman dipakai sehari-hari.<br data-start=\"238\" data-end=\"241\">\r\nDibuat dari bahan twill premium yang adem, ringan, dan kuat. Dilengkapi karet pinggang elastis serta tali serut yang bisa disesuaikan, cocok untuk santai di rumah, jalan-jalan, atau olahraga ringan</p><p data-start=\"167\" data-end=\"441\"><span data-start=\"445\" data-end=\"463\">Detail Produk:</span></p><p>\r\n\r\n</p><ul data-start=\"466\" data-end=\"696\">\r\n<li data-start=\"466\" data-end=\"502\">\r\n<p data-start=\"468\" data-end=\"502\">Model: Celana pendek pria kasual</p>\r\n</li>\r\n<li data-start=\"503\" data-end=\"540\">\r\n<p data-start=\"505\" data-end=\"540\">Bahan: Twill premium halus &amp; adem</p>\r\n</li>\r\n<li data-start=\"541\" data-end=\"576\">\r\n<p data-start=\"543\" data-end=\"576\">Warna: Hitam, Cream, Khaki, Abu</p>\r\n</li>\r\n<li data-start=\"577\" data-end=\"633\">\r\n<p data-start=\"579\" data-end=\"633\">Fitur: Pinggang karet + tali serut, dua saku samping</p>\r\n</li>\r\n<li data-start=\"634\" data-end=\"651\">\r\n<p data-start=\"636\" data-end=\"651\">Ukuran: M–XXL</p>\r\n</li>\r\n<li data-start=\"652\" data-end=\"696\">\r\n<p data-start=\"654\" data-end=\"696\">Cocok untuk: Harian, olahraga, nongkrong</p></li></ul>', '<p>Celana pendek pria bahan twill premium, adem dan ringan. Pinggang karet elastis dengan tali serut. Tersedia warna hitam, cream, khaki, dan abu. Cocok untuk gaya kasual sehari-hari.</p>', '', '', '', 0, 1, 1, 19);
 
 -- --------------------------------------------------------
 
@@ -939,26 +962,37 @@ INSERT INTO `tbl_product_color` (`id`, `color_id`, `p_id`) VALUES
 (150, 6, 9),
 (151, 3, 8),
 (152, 7, 7),
-(159, 2, 77),
-(172, 1, 82),
-(176, 8, 83),
-(202, 3, 86),
-(203, 1, 87),
-(204, 5, 87),
-(205, 8, 87),
-(206, 10, 87),
-(207, 1, 84),
-(208, 2, 84),
-(209, 3, 84),
-(210, 8, 84),
-(211, 16, 84),
-(212, 17, 84),
-(213, 1, 85),
-(214, 2, 85),
-(215, 3, 85),
-(216, 4, 85),
-(217, 6, 85),
-(218, 10, 85);
+(223, 1, 90),
+(224, 2, 90),
+(225, 3, 90),
+(226, 6, 90),
+(234, 2, 92),
+(235, 3, 92),
+(236, 4, 92),
+(237, 6, 92),
+(238, 10, 92),
+(239, 12, 92),
+(240, 17, 92),
+(249, 3, 94),
+(250, 5, 94),
+(251, 6, 94),
+(252, 10, 94),
+(254, 6, 95),
+(258, 1, 96),
+(263, 1, 97),
+(264, 4, 97),
+(265, 5, 97),
+(266, 10, 97),
+(274, 2, 99),
+(275, 3, 99),
+(276, 12, 99),
+(277, 2, 100),
+(278, 5, 100),
+(279, 9, 100),
+(280, 2, 101),
+(281, 8, 101),
+(282, 9, 101),
+(283, 17, 101);
 
 -- --------------------------------------------------------
 
@@ -1025,8 +1059,7 @@ INSERT INTO `tbl_product_photo` (`pp_id`, `photo`, `p_id`) VALUES
 (60, '60.jpg', 38),
 (61, '61.jpg', 42),
 (62, '62.jpg', 42),
-(63, '63.jpg', 42),
-(103, '103.jpg', 77);
+(63, '63.jpg', 42);
 
 -- --------------------------------------------------------
 
@@ -1131,16 +1164,51 @@ INSERT INTO `tbl_product_size` (`id`, `size_id`, `p_id`) VALUES
 (218, 2, 7),
 (219, 3, 7),
 (220, 4, 7),
-(263, 3, 82),
-(270, 3, 83),
-(271, 4, 83),
-(281, 4, 86),
-(282, 3, 87),
-(283, 4, 87),
-(284, 3, 84),
-(285, 4, 84),
-(286, 3, 85),
-(287, 4, 85);
+(298, 2, 89),
+(299, 3, 89),
+(300, 4, 89),
+(301, 5, 89),
+(302, 6, 89),
+(307, 2, 90),
+(308, 3, 90),
+(309, 4, 90),
+(310, 5, 90),
+(315, 2, 91),
+(316, 3, 91),
+(317, 4, 91),
+(318, 5, 91),
+(323, 2, 92),
+(324, 3, 92),
+(325, 4, 92),
+(326, 5, 92),
+(335, 2, 94),
+(336, 3, 94),
+(337, 4, 94),
+(338, 5, 94),
+(343, 2, 95),
+(344, 3, 95),
+(345, 4, 95),
+(346, 5, 95),
+(359, 2, 96),
+(360, 3, 96),
+(361, 4, 96),
+(362, 5, 96),
+(367, 2, 97),
+(368, 3, 97),
+(369, 4, 97),
+(370, 5, 97),
+(379, 2, 99),
+(380, 3, 99),
+(381, 4, 99),
+(382, 5, 99),
+(383, 2, 100),
+(384, 3, 100),
+(385, 4, 100),
+(386, 5, 100),
+(387, 2, 101),
+(388, 3, 101),
+(389, 4, 101),
+(390, 5, 101);
 
 -- --------------------------------------------------------
 
@@ -1491,9 +1559,33 @@ INSERT INTO `tbl_video` (`id`, `title`, `iframe_code`) VALUES
 (2, 'Video 2', '<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/sinQ06YzbJI\" frameborder=\"0\" allow=\"autoplay; encrypted-media\" allowfullscreen></iframe>'),
 (4, 'Video 3', '<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/ViZNgU-Yt-Y\" frameborder=\"0\" allow=\"autoplay; encrypted-media\" allowfullscreen></iframe>');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `visitors`
+--
+
+CREATE TABLE `visitors` (
+  `id` int(11) NOT NULL,
+  `ip_address` varchar(100) DEFAULT NULL,
+  `visit_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `expenses`
+--
+ALTER TABLE `expenses`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `income_reports`
+--
+ALTER TABLE `income_reports`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `tbl_color`
@@ -1670,8 +1762,26 @@ ALTER TABLE `tbl_video`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `visitors`
+--
+ALTER TABLE `visitors`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `expenses`
+--
+ALTER TABLE `expenses`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `income_reports`
+--
+ALTER TABLE `income_reports`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tbl_color`
@@ -1701,7 +1811,7 @@ ALTER TABLE `tbl_customer_message`
 -- AUTO_INCREMENT for table `tbl_end_category`
 --
 ALTER TABLE `tbl_end_category`
-  MODIFY `ecat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `ecat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
 
 --
 -- AUTO_INCREMENT for table `tbl_faq`
@@ -1737,7 +1847,7 @@ ALTER TABLE `tbl_page`
 -- AUTO_INCREMENT for table `tbl_payment`
 --
 ALTER TABLE `tbl_payment`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `tbl_photo`
@@ -1755,13 +1865,13 @@ ALTER TABLE `tbl_post`
 -- AUTO_INCREMENT for table `tbl_product`
 --
 ALTER TABLE `tbl_product`
-  MODIFY `p_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
+  MODIFY `p_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=102;
 
 --
 -- AUTO_INCREMENT for table `tbl_product_color`
 --
 ALTER TABLE `tbl_product_color`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=219;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=284;
 
 --
 -- AUTO_INCREMENT for table `tbl_product_photo`
@@ -1773,7 +1883,7 @@ ALTER TABLE `tbl_product_photo`
 -- AUTO_INCREMENT for table `tbl_product_size`
 --
 ALTER TABLE `tbl_product_size`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=288;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=391;
 
 --
 -- AUTO_INCREMENT for table `tbl_rating`
@@ -1846,6 +1956,12 @@ ALTER TABLE `tbl_user`
 --
 ALTER TABLE `tbl_video`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `visitors`
+--
+ALTER TABLE `visitors`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
